@@ -17,7 +17,7 @@ public class StreamingPlatform {
 
     /** Adds a piece of content to the platform library. */
     public void addContent(MediaContent m) {
-        //TODO: replace this line with your code
+        this.library.add(m);
     }
 
 
@@ -27,7 +27,11 @@ public class StreamingPlatform {
      */
     public List<MediaContent> findByType(String type) {
         List<MediaContent> results = new ArrayList<>();
-        //TODO: replace this line with your code
+        for(int i = 0; i < library.size(); i++){
+            if(library.get(i).getContentType().equalsIgnoreCase(type)){
+                results.add(library.get(i));
+            }
+        }
         return results;
     }
 
@@ -36,7 +40,11 @@ public class StreamingPlatform {
      */
     public List<MediaContent> getTopRated(double minRating) {
         List<MediaContent> results = new ArrayList<>();
-        //TODO: replace this line with your code
+        for(int i = 0; i < library.size(); i++){
+            if(library.get(i).getRating() >= minRating){
+                results.add(library.get(i));
+            }
+        }
         return results;
     }
 
@@ -72,8 +80,13 @@ public class StreamingPlatform {
         double low  = item.getDuration() * 0.8;
         double high = item.getDuration() * 1.2;
 
-        //TODO: replace this line with your code
-        
+        for(int i = 0; i < library.size(); i++){
+            if(library.get(i).getRecommendationTag().equals(item.getRecommendationTag()) &&
+                    ((library.get(i).getDuration() >= low) && (library.get(i).getDuration() <= high)) &&
+                    library.get(i) != item){
+                recommendations.add(library.get(i));
+            }
+        }
         return recommendations;
     }
 
